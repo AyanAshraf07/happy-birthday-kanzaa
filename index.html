@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My Kinzuu ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        :root { --blue: #5da9e9; --pink: #ff99cc; --dark-pink: #ff77b4; --bg: #fdfcf0; }
+        
+        body { margin: 0; padding: 0; font-family: 'Fredoka One', cursive; background-color: var(--blue); overflow-x: hidden; min-height: 100vh; display: flex; flex-direction: column; align-items: center; }
+        
+        .section { display: none; width: 100%; min-height: 100vh; flex-direction: column; justify-content: center; align-items: center; padding: 20px; text-align: center; position: relative; }
+        .active { display: flex; animation: fadeIn 0.4s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* POLAROID */
+        .polaroid { background: white; padding: 10px 10px 40px 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); transform: rotate(-2deg); width: 80%; max-width: 240px; position: relative; margin-bottom: 20px; }
+        .polaroid img { width: 100%; height: auto; display: block; border: 1px solid #eee; }
+
+        /* KEYBOARD */
+        .dot-display { display: flex; gap: 8px; margin: 15px 0; }
+        .dot { width: 30px; height: 30px; border: 2px solid white; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.9rem; }
+        .keypad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; max-width: 300px; background: rgba(255,255,255,0.2); padding: 12px; border-radius: 15px; }
+        .key { aspect-ratio: 1; background: white; border: none; border-radius: 8px; color: var(--blue); font-family: 'Fredoka One'; font-size: 1.1rem; box-shadow: 0 3px 0 #ddd; }
+        
+        /* ENVELOPE & LETTER FIX */
+        .envelope-wrapper { position: relative; width: 300px; height: 200px; cursor: pointer; margin-top: 50px; }
+        .envelope { width: 100%; height: 100%; background: var(--pink); border-radius: 0 0 10px 10px; z-index: 3; position: relative; }
+        .flap { position: absolute; top: 0; left: 0; border-left: 150px solid transparent; border-right: 150px solid transparent; border-top: 110px solid var(--dark-pink); transition: 0.6s; z-index: 4; transform-origin: top; }
+        
+        .inner-letter { 
+            position: absolute; 
+            top: 10%; 
+            left: 5%; 
+            width: 90%; 
+            height: 80%; 
+            background: white; 
+            padding: 15px; 
+            transition: 0.8s ease-in-out; 
+            z-index: 2; 
+            font-family: 'Dancing Script'; 
+            font-size: 0.95rem; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            line-height: 1.35; 
+            color: #333; 
+            text-align: center;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            opacity: 0;
+        }
+        
+        .open .inner-letter { 
+            transform: translateY(-160px); 
+            height: 320px; 
+            z-index: 5; 
+            opacity: 1;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2); 
+        }
+        .open .flap { transform: rotateX(180deg); z-index: 1; }
+
+        .next-btn { padding: 12px 35px; background: var(--blue); color: white; border: none; border-radius: 50px; cursor: pointer; font-family: 'Fredoka One'; margin-top: 30px; font-size: 1rem; }
+        .emoji-row { font-size: 2.8rem; margin-bottom: 10px; }
+        .teddy { width: 140px; margin-top: 25px; }
+    </style>
+</head>
+<body>
+
+    <div class="section active" id="sec1">
+        <div class="polaroid"><img src="her_photo.jpg"></div>
+        <div class="dot-display">
+            <div id="d1" class="dot"></div><div id="d2" class="dot"></div><div id="d3" class="dot"></div>
+            <div id="d4" class="dot"></div><div id="d5" class="dot"></div><div id="d6" class="dot"></div>
+        </div>
+        <div class="keypad" id="keypad"></div>
+        <div style="color:white; font-size:0.8rem; margin-top:10px;">Hint: It's your name ❤️</div>
+    </div>
+
+    <div class="section" id="sec2" style="background-color: var(--bg);">
+        <img src="birthday_cat.png" style="width: 150px;">
+        <div class="emoji-row">👀 💗 💫</div>
+        <h1 id="hbTarget" style="color: #a52a2a; margin: 5px 0;"></h1>
+        <button class="next-btn" onclick="showNext(3)">Next Surprise ➔</button>
+    </div>
+
+    <div class="section" id="sec3" style="background-color: var(--bg);">
+        <div class="envelope-wrapper" onclick="openEnv(this)">
+            <div class="flap"></div>
+            <div class="inner-letter">
+                I made this specifically for you😁 because you are so special to meeee When we first met, we barely noticed each other, but i start to admire you, you are so much different from others💫 you dont talk to every boys like other girls do and not even a single boy try to talk to you because you never let them do😭and i like it💗 and you become the crush👀 and somehow i manage to tell you my feelings in 1st year😭 I hope that in our future, you'll be my partner and remember i'll always be with you no matter what
+            </div>
+            <div class="envelope"></div>
+        </div>
+        <button class="next-btn" id="lastBtn" onclick="showNext(4)" style="margin-top: 200px; visibility: hidden;">Final Surprise ➔</button>
+    </div>
+
+    <div class="section" id="sec4" style="background-color: #8a1f3b; justify-content: flex-start; padding-top: 40px; overflow-y: auto;">
+        <div class="polaroid"><img src="gal1.jpg"></div>
+        <div class="polaroid" style="transform: rotate(3deg)"><img src="gal2.jpg"></div>
+        <div class="polaroid" style="transform: rotate(-2deg)"><img src="gal3.jpg"></div>
+        
+        <h1 style="color:white; margin: 20px 0; font-size: 1.6rem;">HAPPY BIRTHDAY PAGLOT ❤️</h1>
+        <p style="color: pink; font-size: 1rem; padding: 0 20px;">You don't know how much you matter to me.</p>
+        
+        <img src="teddy.png" class="teddy" alt="Teddy Bear">
+        <div style="height: 60px; width: 100%;"></div>
+    </div>
+
+    <audio id="bgMusic" loop preload="auto"><source src="music.mp3" type="audio/mpeg"></audio>
+
+    <script>
+        const target="KINZUU"; let current="";
+        const audio = document.getElementById('bgMusic');
+        const keypad = document.getElementById('keypad');
+        
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split('').forEach(l => {
+            const b = document.createElement('button'); b.className = 'key'; b.innerText = l;
+            b.onclick = () => {
+                if(audio.paused) audio.play().catch(() => {});
+                if(current.length < 6) { 
+                    current += l; 
+                    for(let i=1;i<=6;i++) document.getElementById('d'+i).innerText = current[i-1]||"";
+                    if(current.length === 6 && current === target) setTimeout(() => showNext(2), 300);
+                    else if(current.length === 6) setTimeout(() => { current=""; for(let i=1;i<=6;i++) document.getElementById('d'+i).innerText=""; }, 400);
+                }
+            };
+            keypad.appendChild(b);
+        });
+
+        function showNext(n) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById('sec'+n).classList.add('active');
+            window.scrollTo(0,0);
+            if(n === 2) {
+                const h = document.getElementById('hbTarget'); h.innerHTML = "";
+                "HAPPY BIRTHDAY KINZUU".split('').forEach((l,i) => {
+                    const s = document.createElement('span'); s.style.display="inline-block";
+                    s.style.animation = `jump 1s infinite ${i*0.1}s`;
+                    s.innerHTML = l===' '?'&nbsp;':l; h.appendChild(s);
+                });
+            }
+        }
+        function openEnv(el) { 
+            el.classList.toggle('open'); 
+            document.getElementById('lastBtn').style.visibility = el.classList.contains('open') ? 'visible' : 'hidden'; 
+        }
+    </script>
+    <style> @keyframes jump { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } } </style>
+</body>
+</html>
